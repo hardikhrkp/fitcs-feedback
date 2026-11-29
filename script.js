@@ -186,8 +186,14 @@ sessionStorage.setItem(
                     setTimeout(
                         function () {
 
-                            window.location.href =
-                                "dashboard.html";
+                            const role = String(data.role || "").trim().toLowerCase();
+                            if (role === "hod" || role === "hoi" || role.includes("hod") || role.includes("hoi")) {
+                                window.location.href = "management-overview.html";
+                            } else if (role === "faculty + observer") {
+                                window.location.href = "observer-overview.html";
+                            } else {
+                                window.location.href = "dashboard.html";
+                            }
 
                         },
                         500

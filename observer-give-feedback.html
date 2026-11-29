@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>FITCS Faculty Feedback | Give Feedback</title>
+
+<link rel="stylesheet"
+      href="style.css">
+
+</head>
+
+
+<body class="dashboard-page observer-give-page">
+
+
+<header class="top-header">
+
+<div class="header-content">
+
+
+<div class="header-brand">
+
+<div class="small-logo">
+FITCS
+</div>
+
+<div>
+
+<h2>
+Faculty Feedback
+</h2>
+
+<span>
+Feedback Dashboard
+</span>
+
+</div>
+
+</div>
+
+
+<div class="header-actions">
+
+<button
+id="changePasswordButton"
+class="change-password-button"
+type="button">
+
+Change Password
+
+</button>
+
+<button
+id="logoutButton"
+class="logout-button"
+type="button">
+
+Logout
+
+</button>
+
+</div>
+
+
+</div>
+
+</header>
+<nav class="observer-subnav">
+<a href="observer-overview.html">Overview & Tracker</a>
+<a href="observer-give-feedback.html">Give Feedback</a>
+<a href="observer-my-feedback.html">My Received Feedback</a>
+</nav>
+
+
+
+<!-- CHANGE PASSWORD MODAL -->
+<div id="changePasswordModal" class="password-modal hidden" aria-hidden="true">
+    <div class="password-modal-overlay" id="changePasswordOverlay"></div>
+    <div class="password-modal-card" role="dialog" aria-modal="true" aria-labelledby="changePasswordTitle">
+        <div class="password-modal-header">
+            <div>
+                <h2 id="changePasswordTitle">Change Password</h2>
+                <p>Update your password anytime after login.</p>
+            </div>
+            <button id="closeChangePassword" class="password-close-button" type="button" aria-label="Close">&times;</button>
+        </div>
+
+        <form id="changePasswordForm" class="password-form">
+            <label for="currentPassword">Current Password</label>
+            <input type="password" id="currentPassword" autocomplete="current-password" placeholder="Enter current password" required>
+
+            <label for="newPassword">New Password</label>
+            <input type="password" id="newPassword" autocomplete="new-password" placeholder="Enter new password" required>
+
+            <label for="confirmPassword">Confirm New Password</label>
+            <input type="password" id="confirmPassword" autocomplete="new-password" placeholder="Re-enter new password" required>
+
+            <div id="changePasswordMessage" class="password-message hidden"></div>
+
+            <div class="password-form-actions">
+                <button type="button" id="cancelChangePassword" class="password-cancel-button">Cancel</button>
+                <button type="submit" id="savePasswordButton" class="password-save-button">Change Password</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<main class="dashboard-container">
+
+
+<!-- FACULTY PROFILE -->
+
+<section class="welcome-card">
+
+
+<div>
+
+<p class="welcome-label">
+Welcome
+</p>
+
+
+<h1 id="facultyName">
+Faculty
+</h1>
+
+
+<p>
+MIS ID:
+<strong id="facultyMis">-</strong>
+</p>
+
+
+<p>
+Category:
+<strong id="facultyCategory">-</strong>
+</p>
+
+
+<p>
+Role:
+<strong id="facultyRole">-</strong>
+</p>
+
+
+</div>
+
+
+<div
+class="profile-circle"
+id="profileInitial">
+
+F
+
+</div>
+
+
+</section>
+
+
+
+<!-- OBSERVER SECTION -->
+
+<section
+id="observerSection"
+class="observer-section hidden">
+
+
+<div class="section-heading">
+
+<div>
+
+<h2>
+Observer Panel
+</h2>
+
+<p>
+Give feedback to another faculty member
+</p>
+
+</div>
+
+</div>
+
+
+<div class="observer-form">
+
+<label for="facultySelect">
+    Select Faculty
+</label>
+
+<input
+    type="text"
+    id="facultySelect"
+    list="facultyOptions"
+    placeholder="Search faculty name or MIS ID..."
+    autocomplete="off"
+>
+
+<datalist id="facultyOptions">
+    <!-- Faculty options will be added by JavaScript -->
+</datalist>
+
+<input
+    type="hidden"
+    id="facultySelectValue"
+>
+
+
+
+<div class="observer-instructions">
+    Please complete all questions marked with <strong>*</strong>.
+</div>
+
+<div id="observerQuestions" class="observer-questions"></div>
+
+
+<button
+id="submitFeedback"
+class="submit-feedback-button">
+
+Submit Feedback
+
+</button>
+
+
+<div
+id="observerMessage"
+class="message hidden">
+</div>
+
+
+</div>
+
+</section>
+
+<br>
+<br>
+<br>
+
+<!-- FEEDBACK -->
+
+<section class="feedback-section">
+
+
+<div class="section-heading">
+
+
+<div>
+
+<h2>
+Your Feedback
+</h2>
+
+<p>
+Feedback received from observers
+</p>
+
+</div>
+
+
+<span
+id="feedbackCount"
+class="feedback-count">
+
+0 Feedback
+
+</span>
+
+
+</div>
+
+
+
+<div
+id="feedbackLoading"
+class="dashboard-loading">
+
+Loading your feedback...
+
+</div>
+
+
+
+<div
+id="feedbackMessage"
+class="message hidden">
+</div>
+
+
+
+<div
+id="feedbackContainer"
+class="feedback-list">
+
+</div>
+
+
+</section>
+
+
+</main>
+
+
+
+<footer class="dashboard-footer">
+
+FITCS Faculty Feedback System
+
+</footer>
+
+
+
+<script src="config.js"></script>
+
+<script src="dashboard.js"></script>
+
+
+</body>
+
+</html>
