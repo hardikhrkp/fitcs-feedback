@@ -1545,3 +1545,16 @@ body {
 .observer-give-page .feedback-section{display:none}
 .observer-my-page #observerSection{display:none}
 .observer-give-page .dashboard-container,.observer-my-page .dashboard-container{padding-top:18px}
+
+
+/* Management dashboard filters and daily report */
+.panel-heading-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+.panel-heading-row h2{margin-bottom:5px}
+.panel-heading-row p{margin:0}
+.panel-heading-row .month-filter select,.month-filter select{padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font:inherit}
+.date-range-controls{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:14px 0}
+.date-range-controls label{display:flex;flex-direction:column;gap:6px;color:#475569;font-size:13px;font-weight:600}
+.date-range-controls input{padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+.small-button{padding:8px 11px;border:0;border-radius:7px;background:#2563eb;color:#fff;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.small-button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:650px){.panel-heading-row{flex-direction:column}.date-range-controls{align-items:stretch;flex-direction:column}.date-range-controls label input{width:100%}}
